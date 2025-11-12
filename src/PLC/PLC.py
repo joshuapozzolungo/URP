@@ -2,6 +2,7 @@ import time
 import random
 import os
 import sys
+import select
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -10,7 +11,9 @@ from segment.segment import Segment
 from utils.config import SEGMENT_SIZE, SegmentStatus, SegmentDirection
 
 class PLC():
-    def __init__(self, senderSocket, receiverAddress, timeSinceFirstSYN, flp, fcp, rlp, rcp):
+    def __init__(self, senderSocket, receiverAddress, timeSinceFirstSYN, 
+                 flp, fcp, rlp, rcp, rto):
+        
         self.senderSocket = senderSocket
         self.timeSinceFirstSYN = timeSinceFirstSYN
         self.receiverAddress = receiverAddress
@@ -18,6 +21,7 @@ class PLC():
         self.fcp = fcp
         self.rlp = rlp
         self.rcp = rcp
+        self.rto = rto
 
         self.logger = Logger("sender_log.txt")
         self.logger.clearLogFile()
@@ -39,8 +43,9 @@ class PLC():
             status = SegmentStatus.OK
             segmentToBeSent = segment.serialise()
 
-        self.logger.logEntry(segment.seqNo, segment.segmentTypeToString(), segment.payloadLength, 
-                time.time() - self.timeSinceFirstSYN, SegmentDirection.SENDER, status)
+        self.logger.logEntry(segment.seqNo, segment.segmentTypeToString(), 
+                             segment.payloadLength, time.time() - self.timeSinceFirstSYN, 
+                             SegmentDirection.SENDER, status)
         
         if status != SegmentStatus.DROP:
             print("send packet")
@@ -50,11 +55,18 @@ class PLC():
 
         random.seed()
         r = random.random()
-
+        
+        incomingSegment, _, _ = select.select([self.senderSocket], [], [], 0.1)
+        if not incomingSegment:
+            return None
+        
         data, _ = self.senderSocket.recvfrom(SEGMENT_SIZE)
+        
         # DROP case
         if r < self.rlp:
+            print("ACKED droppped")
             status = SegmentStatus.DROP
+            segment:Segment = Segment.deserialise(data)
         # CORRUPT case
         elif r < self.rcp:
             # Flip one bit
@@ -66,8 +78,10 @@ class PLC():
             status = SegmentStatus.OK
             segment:Segment = Segment.deserialise(data)
 
-        self.logger.logEntry(segment.seqNo, segment.segmentTypeToString(), segment.payloadLength, 
-                        time.time() - self.timeSinceFirstSYN, SegmentDirection.RECEIVER, status)
+        self.logger.logEntry(segment.seqNo, segment.segmentTypeToString(), 
+                             segment.payloadLength, time.time() - self.timeSinceFirstSYN, 
+                             SegmentDirection.RECEIVER, status)
+
 
         if status != SegmentStatus.DROP:
             return segment

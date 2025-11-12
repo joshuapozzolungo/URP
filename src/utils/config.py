@@ -2,6 +2,7 @@ from enum import IntEnum, StrEnum
 """
 Configuration file containing constants for our URP Protocol
 """
+EMPTY = 0
 
 # Constants with Segments
 SEGMENT_SIZE = 1006

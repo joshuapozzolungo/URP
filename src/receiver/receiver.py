@@ -81,19 +81,29 @@ class Receiver():
                     
                     # Check for corrupted segment
                     data, _ = self.sock.recvfrom(SEGMENT_SIZE)
-                    segment = Segment.deserialise(data)
+
+                    try:
+                        segment = Segment.deserialise(data)
+                    except UnicodeDecodeError:
+                        self.logger.logEntry(segment.seqNo, segment.segmentTypeToString(), segment.payloadLength, 
+                                time.time() - self.timeSinceFirstSYN, SegmentDirection.RECEIVER, SegmentStatus.CORRUPT)
+                        continue
                     print(f"Received Segment {segment.seqNo}")
 
                     if segment.corrupted == True: 
                         self.logger.logEntry(segment.seqNo, segment.segmentTypeToString(), segment.payloadLength, 
                                 time.time() - self.timeSinceFirstSYN, SegmentDirection.RECEIVER, SegmentStatus.CORRUPT)
                         continue
-    
+                        
                     if segment.isDATA():
                         self.writer.writeToFile(segment.data)
-                        ACKSegment = createACK(segment.seqNo + segment.payloadLength)         
+                        ACKSegment = createACK(segment.seqNo + segment.payloadLength)       
+                    # FIN (initate closure)  
                     elif segment.isFIN():
                         self.state = ReceiverState.TIME_WAIT
+                        ACKSegment = createACK(segment.seqNo + 1)
+                    # Duplicate SYN (retransmission)
+                    elif segment.isSYN():
                         ACKSegment = createACK(segment.seqNo + 1)
                     else:
                         raise ValueError("Unknown Segment Type")
@@ -116,7 +126,6 @@ class Receiver():
 
                     if incomingSegment:
         
-                        
                         data, _ = self.sock.recvfrom(SEGMENT_SIZE)
                         segment = Segment.deserialise(data)
                         
@@ -143,6 +152,9 @@ class Receiver():
 
                 self.listening = False
                 self.sock.close()
+
+def callToLogger():
+    pass
 
 def main():
 
