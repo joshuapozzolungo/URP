@@ -5,7 +5,8 @@ from construct import BitsInteger, Bytes, Struct, BitStruct
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
-from utils.config import SegmentType, HEADER_SIZE, ACK_BIT, SYN_BIT, FIN_BIT, ACK_FLAG, SYN_FLAG, FIN_FLAG
+from utils.config import SegmentType, HEADER_SIZE, ACK_BIT, \
+                         SYN_BIT, FIN_BIT, ACK_FLAG, SYN_FLAG, FIN_FLAG
 
 class Segment():
     def __init__(self, segmentType, seqNo, data, flags):
@@ -22,6 +23,7 @@ class Segment():
         self.corrupted = False
     
     def serialise(self):
+        # Overall structure of byte object
         header = BitStruct(
             "Sequence Number" / BitsInteger(16),
             "reserved" / BitsInteger(13),
@@ -36,6 +38,7 @@ class Segment():
             "URP Payload" / Bytes(len(self.data))
         )
 
+        # Create pseudo segment where error detection isn't set yet
         pseudoSegment = segment.build({
             "URP Header": {
                 "Sequence Number": self.seqNo,
@@ -68,10 +71,11 @@ class Segment():
     @classmethod
     def deserialise(cls, data):
         
+        # Convert bytes into bits 
         bits = ''.join(format(b, '08b') for b in data)
 
+        # Get Segment type
         seqNo = int(bits[:16], 2)
-
         if int(bits[ACK_BIT]) == 1:
             segment:Segment = createACK(seqNo)
         elif int(bits[SYN_BIT]) == 1:
@@ -79,11 +83,12 @@ class Segment():
         elif int(bits[FIN_BIT]) == 1:
             segment:Segment = createFIN(seqNo)
         else:
-            payload = data[HEADER_SIZE:].decode()
+            payload = data[HEADER_SIZE:].decode(errors="replace")
             segment:Segment = createDATA(seqNo, payload)
         
         checksum = segment.computeCheckSum(data)
 
+        # Segment is corrupted if not equal to 0
         if checksum != 0:
             segment.corrupted = True
 
@@ -91,16 +96,21 @@ class Segment():
         
     def computeCheckSum(self, data):
 
+
         total = 0
         for i in range(0, len(data), 2):
+            # concatenates bytes into 16 bit chunks
             if i + 1 < len(data):
                 word = (data[i] << 8) + data[i + 1]
             else:
                 word = data[i] << 8
             
+            # Binary addition
             total += word
+            # Accounts for wrap around
             total = (total & 0xFFFF) + (total >> 16)
         
+        # Take the one's complement
         return ~total & 0xFFFF
     
     def segmentTypeToString(self):

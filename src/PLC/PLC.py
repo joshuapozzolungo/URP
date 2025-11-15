@@ -12,7 +12,7 @@ from utils.config import SEGMENT_SIZE, SegmentStatus, SegmentDirection
 
 class PLC():
     def __init__(self, senderSocket, receiverAddress, timeSinceFirstSYN, 
-                 flp, fcp, rlp, rcp, rto):
+                 flp, fcp, rlp, rcp, rto, summary):
         
         self.senderSocket = senderSocket
         self.timeSinceFirstSYN = timeSinceFirstSYN
@@ -22,6 +22,7 @@ class PLC():
         self.rlp = rlp
         self.rcp = rcp
         self.rto = rto
+        self.summary = summary
 
         self.logger = Logger("sender_log.txt")
         self.logger.clearLogFile()
@@ -43,13 +44,18 @@ class PLC():
             status = SegmentStatus.OK
             segmentToBeSent = segment.serialise()
 
-        self.logger.logEntry(segment.seqNo, segment.segmentTypeToString(), 
-                             segment.payloadLength, time.time() - self.timeSinceFirstSYN, 
-                             SegmentDirection.SENDER, status)
+        self.logger.logEntry(segment.seqNo, 
+                             segment.segmentTypeToString(), 
+                             segment.payloadLength, 
+                             time.time() - self.timeSinceFirstSYN, 
+                             SegmentDirection.SENDER, 
+                             status)
         
+        self.summary.logPLCStats(status, SegmentDirection.SENDER)
         if status != SegmentStatus.DROP:
             print("send packet")
             self.senderSocket.sendto(segmentToBeSent, self.receiverAddress)
+        
 
     def recvFrom(self):
 
@@ -78,25 +84,33 @@ class PLC():
             status = SegmentStatus.OK
             segment:Segment = Segment.deserialise(data)
 
-        self.logger.logEntry(segment.seqNo, segment.segmentTypeToString(), 
-                             segment.payloadLength, time.time() - self.timeSinceFirstSYN, 
-                             SegmentDirection.RECEIVER, status)
+        self.logger.logEntry(segment.seqNo, 
+                             segment.segmentTypeToString(), 
+                             segment.payloadLength, 
+                             time.time() - self.timeSinceFirstSYN, 
+                             SegmentDirection.RECEIVER, 
+                             status)
 
-
+        self.summary.logPLCStats(status, SegmentDirection.RECEIVER)
         if status != SegmentStatus.DROP:
             return segment
 
+    # Corrupt segment by flipping a random bit
     def flipBit(self, data):
-
+        # format bytes into a contigious string of 8 bit chunks
         bits = ''.join(format(b, '08b') for b in data)
+
+        # convert to list and choose random index (bit) to corrupt
         bits = list(bits)
         randomBit = random.randint(32, len(bits) - 1)
 
+        # Flip the bits
         if bits[randomBit] == "0":
             bits[randomBit] = "1"
         else:
             bits[randomBit] = "0"
 
+        # Convert 8 bit chunks into decimal and then into bytes
         data = bytes(int(''.join(bits[i:i+8]), 2) for i in range(0, len(bits), 8))
 
         return data

@@ -19,14 +19,19 @@ class SlidingWindow():
 
         self.lock = threading.Lock()
 
+    # Check if window size is less than maxWin // DATA_SIZE
     def canAddtoWindow(self):
 
         return len(self.inFlightSegments.items()) < self.windowSize
 
-
+    # Add segment to sliding window
     def addToWindow(self, segment:Segment):
 
+        print(len(self.inFlightSegments.items()))
+        print(self.windowSize)
+
         while True:
+            # time.sleep(0.1)
             with self.lock:
                 # Essentially the segment will wait here until window slides
                 if self.canAddtoWindow():
@@ -41,26 +46,28 @@ class SlidingWindow():
                         self.currentSeqNo = self.currentSeqNo % 2**16
 
                     self.inFlightSegments[segment.seqNo] = (time.time(), segment)
-                    print(f"added {segment.seqNo} to sliding window")
 
                     return segment.seqNo
     
+    # Use cumulative ACKs to acknowledge segments and remove from sliding window
     def ackSegment(self, segment:Segment):
         
+
         segmentsToBeACKed = []
         ackNo = segment.seqNo
+
         with self.lock:
             for seqNo, (_, inFlightsegment) in self.inFlightSegments.items():
                 # Cumulative ACK, remove segments from sliding window
-                endSeqNo = seqNo + inFlightsegment.payloadLength % MAX_SEQ
+                endSeqNo = (seqNo + inFlightsegment.payloadLength) % MAX_SEQ
 
                 if self.manageWrapAround(endSeqNo, ackNo):
-                    print(f"ACKing {inFlightsegment.seqNo}")
                     segmentsToBeACKed.append(inFlightsegment)
             
             for seg in segmentsToBeACKed:
-                self.inFlightSegments.pop(seg.seqNo)
+                self.inFlightSegments.pop(seg.seqNo)        
 
+    # Wrap sequence numbers
     def manageWrapAround(self, a, b):
         return a == b or self.manageWrapAroundHelper(a, b)
 
@@ -68,15 +75,28 @@ class SlidingWindow():
         return ((a < b and b - a < MAX_SEQ // 2) or 
                 a > b and a - b > MAX_SEQ // 2)
 
-    def getTimedOutPackets(self):
-        
-        timedOutSegments = []
+    # Return oldest unacknowledged segment 
+    def checkTimedOut(self):
 
         with self.lock:
-            for seqNo, (timeSent, segment) in self.inFlightSegments.items():
-                if time.time() - timeSent >= self.rto:
-                    # Update the time
-                    self.inFlightSegments[seqNo] = (time.time(), segment)
-                    timedOutSegments.append(segment)
+            # Get oldest unacknowledged segment
+            pair = self.getOldestUnACKedSegment()
+            if pair is None:
+                return False
+            
+            timeSent, oldestUnACKed = pair
+            # Check if timeout
+            if time.time() - timeSent >= self.rto:
+                # Update the time (restarting the timer)
+                self.inFlightSegments[oldestUnACKed.seqNo] = (time.time(), oldestUnACKed)
+                return True
         
-        return timedOutSegments        
+        return False       
+
+    def getOldestUnACKedSegment(self):
+
+        if not self.inFlightSegments:
+            return None
+        
+        seqNo, (timeSent, segment) = min(self.inFlightSegments.items(), key=lambda x: x[1][0])
+        return (timeSent, segment)

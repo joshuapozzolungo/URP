@@ -1,0 +1,946 @@
+timeout thread started
+checking for timeouts
+checking the time it was sent
+ack thread started
+sending SYN 11257
+send packet
+{}
+back from PLC
+received ACK 11258 
+got SYN_ACK specifically
+0
+5
+added 11258 to sliding window
+sending 11258
+send packet
+1
+5
+added 12258 to sliding window
+sending 12258
+send packet
+2
+5
+added 13258 to sliding window
+sending 13258
+send packet
+3
+5
+added 14258 to sliding window
+sending 14258
+{11258: (1763186580.0164008, <segment.segment.Segment object at 0x102ddf890>), 12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>)}
+back from PLC
+received ACK 12258 
+got DATA_ACK specifically
+In ackSegment, ACKing segment
+ACKing 11258
+done ACKING segment
+{12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>)}
+unacked segments {12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>)}
+send packet
+3
+5
+added 15258 to sliding window
+sending 15258
+send packet
+4
+5
+added 16258 to sliding window
+sending 16258
+{12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.0176482, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.017807, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+Non ACK packet received or corrupted
+send packet
+5
+5
+{12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.0176482, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.017807, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+received ACK 12258 
+got DATA_ACK specifically
+In ackSegment, ACKing segment
+done ACKING segment
+{12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.0176482, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.017807, <segment.segment.Segment object at 0x102ddf530>)}
+unacked segments {12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.0176482, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.017807, <segment.segment.Segment object at 0x102ddf530>)}
+checking for timeouts
+checking the time it was sent
+time difference 0.06972813606262207
+is greater than 0.2
+{12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.0176482, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.017807, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+received ACK 12258 
+got DATA_ACK specifically
+In ackSegment, ACKing segment
+done ACKING segment
+{12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.0176482, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.017807, <segment.segment.Segment object at 0x102ddf530>)}
+unacked segments {12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.0176482, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.017807, <segment.segment.Segment object at 0x102ddf530>)}
+ACKED droppped
+checking for timeouts
+{12258: (1763186580.016619, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.01711, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.0174131, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.0176482, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.017807, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking the time it was sent
+time difference 0.19999217987060547
+is greater than 0.2
+checking for timeouts
+checking the time it was sent
+time difference 0.3112800121307373
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.3108060359954834
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.31050777435302734
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.31027674674987793
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.310122013092041
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 2.7894973754882812e-05
+is greater than 0.2
+{12258: (1763186580.327904, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.327917, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.3279219, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.327926, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.3279302, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.12384891510009766
+is greater than 0.2
+{12258: (1763186580.327904, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.327917, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.3279219, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.327926, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.3279302, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.24585700035095215
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.25211381912231445
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.25211429595947266
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.25211405754089355
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.25211167335510254
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 0.006279945373535156
+is greater than 0.2
+{12258: (1763186580.573765, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.580033, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.580037, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.580041, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.580043, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.11368298530578613
+is greater than 0.2
+{12258: (1763186580.573765, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.580033, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.580037, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.580041, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.580043, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.23034095764160156
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23034906387329102
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23034882545471191
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23034906387329102
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23035001754760742
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 0.0062868595123291016
+is greater than 0.2
+{12258: (1763186580.80411, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.810383, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.810386, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.81039, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.810394, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.1166527271270752
+is greater than 0.2
+{12258: (1763186580.80411, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186580.810383, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186580.810386, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186580.81039, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186580.810394, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.234205961227417
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22793984413146973
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22794222831726074
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22794079780578613
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22793889045715332
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 1.6927719116210938e-05
+is greater than 0.2
+{12258: (1763186581.038319, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186581.0383239, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186581.0383291, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186581.0383308, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186581.038334, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.11757183074951172
+is greater than 0.2
+{12258: (1763186581.038319, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186581.0383239, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186581.0383291, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186581.0383308, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186581.038334, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.22461581230163574
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22462010383605957
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22461891174316406
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22462105751037598
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22462224960327148
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 2.1219253540039062e-05
+is greater than 0.2
+checking for timeouts
+checking the time it was sent
+time difference 0.10785198211669922
+is greater than 0.2
+{12258: (1763186581.262939, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186581.2629461, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186581.2629492, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186581.262954, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186581.262957, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.21629714965820312
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.21630287170410156
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.21630382537841797
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.21630406379699707
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.21630287170410156
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 2.2172927856445312e-05
+is greater than 0.2
+{12258: (1763186581.479241, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186581.47925, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186581.4792562, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186581.479258, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186581.479261, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.10802102088928223
+is greater than 0.2
+{12258: (1763186581.479241, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186581.47925, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186581.4792562, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186581.479258, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186581.479261, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.21858811378479004
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.21858811378479004
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.21858477592468262
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.21858787536621094
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.21858716011047363
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 0.006330013275146484
+is greater than 0.2
+{12258: (1763186581.697833, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186581.697839, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186581.697842, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186581.6978471, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186581.697849, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.12920689582824707
+is greater than 0.2
+{12258: (1763186581.697833, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186581.697839, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186581.697842, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186581.6978471, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186581.697849, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.2396090030670166
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23961496353149414
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23961496353149414
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23961377143859863
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23961496353149414
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 2.002716064453125e-05
+is greater than 0.2
+{12258: (1763186581.9374468, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186581.9374552, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186581.937458, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186581.937462, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186581.9374652, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.11418914794921875
+is greater than 0.2
+{12258: (1763186581.9374468, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186581.9374552, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186581.937458, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186581.937462, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186581.9374652, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.24373912811279297
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.24373888969421387
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.24373912811279297
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.24373769760131836
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.24373769760131836
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 1.5974044799804688e-05
+is greater than 0.2
+checking for timeouts
+checking the time it was sent
+time difference 0.10659480094909668
+is greater than 0.2
+{12258: (1763186582.181189, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186582.181195, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186582.1811981, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186582.181201, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186582.181203, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.21794700622558594
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+{12258: (1763186582.399146, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186582.181195, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186582.1811981, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186582.181201, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186582.181203, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking the time it was sent
+time difference 0.22431206703186035
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23670673370361328
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23672199249267578
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2367241382598877
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 0.01878499984741211
+is greater than 0.2
+checking for timeouts
+checking the time it was sent
+time difference 0.1258409023284912
+is greater than 0.2
+{12258: (1763186582.399146, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186582.405525, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186582.4179142, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186582.4179242, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186582.417928, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.24341392517089844
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23704910278320312
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22466468811035156
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2246568202972412
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2246561050415039
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 2.193450927734375e-05
+is greater than 0.2
+{12258: (1763186582.642565, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186582.642575, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186582.6425788, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186582.642582, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186582.642585, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.11135697364807129
+is greater than 0.2
+{12258: (1763186582.642565, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186582.642575, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186582.6425788, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186582.642582, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186582.642585, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.22893500328063965
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.24148201942443848
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.24773216247558594
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.24773621559143066
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.24773693084716797
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 0.01882004737854004
+is greater than 0.2
+{12258: (1763186582.871506, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186582.884108, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186582.890313, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186582.890319, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186582.890323, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.130112886428833
+is greater than 0.2
+{12258: (1763186582.871506, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186582.884108, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186582.890313, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186582.890319, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186582.890323, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.24767303466796875
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23508501052856445
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22888398170471191
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2288808822631836
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2288801670074463
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 2.09808349609375e-05
+is greater than 0.2
+{12258: (1763186583.119185, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186583.119194, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186583.1191978, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186583.119201, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186583.119204, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.11130094528198242
+is greater than 0.2
+{12258: (1763186583.119185, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186583.119194, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186583.1191978, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186583.119201, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186583.119204, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.22260022163391113
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22261476516723633
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22864222526550293
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22864413261413574
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22864294052124023
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 0.00606226921081543
+is greater than 0.2
+{12258: (1763186583.3417878, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186583.341812, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186583.347841, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186583.347845, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186583.347848, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.13280415534973145
+is greater than 0.2
+checking for timeouts
+checking the time it was sent
+time difference 0.23935222625732422
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23934316635131836
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23331880569458008
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23331904411315918
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.23331809043884277
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 2.384185791015625e-05
+is greater than 0.2
+{12258: (1763186583.581145, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186583.581156, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186583.581161, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186583.581165, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186583.5811672, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.11131095886230469
+is greater than 0.2
+{12258: (1763186583.581145, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186583.581156, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186583.581161, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186583.581165, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186583.5811672, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.2226099967956543
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2226121425628662
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22261285781860352
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2226119041442871
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2226119041442871
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 2.09808349609375e-05
+is greater than 0.2
+{12258: (1763186583.803761, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186583.803769, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186583.8037739, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186583.803777, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186583.80378, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.11131095886230469
+is greater than 0.2
+{12258: (1763186583.803761, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186583.803769, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186583.8037739, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186583.803777, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186583.80378, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.2226111888885498
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.22261285781860352
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2226109504699707
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2226109504699707
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2226109504699707
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 1.8835067749023438e-05
+is greater than 0.2
+{12258: (1763186584.026376, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186584.0263832, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186584.026386, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186584.026389, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186584.026392, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.1050422191619873
+is greater than 0.2
+{12258: (1763186584.026376, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186584.0263832, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186584.026386, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186584.026389, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186584.026392, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.20643401145935059
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20644879341125488
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2064528465270996
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20645618438720703
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20646214485168457
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 4.410743713378906e-05
+is greater than 0.2
+{12258: (1763186584.232818, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186584.232834, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186584.232841, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186584.2328472, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186584.232855, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.10515403747558594
+is greater than 0.2
+{12258: (1763186584.232818, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186584.232834, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186584.232841, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186584.2328472, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186584.232855, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.20921802520751953
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20926284790039062
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20927786827087402
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20929169654846191
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20930099487304688
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 0.00011801719665527344
+is greater than 0.2
+{12258: (1763186584.442058, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186584.4421031, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186584.4421241, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186584.442144, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186584.4421608, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.10178780555725098
+is greater than 0.2
+{12258: (1763186584.442058, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186584.4421031, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186584.4421241, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186584.442144, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186584.4421608, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'
+checking for timeouts
+checking the time it was sent
+time difference 0.2068159580230713
+is greater than 0.2
+13258
+Retransmitting segment 13258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20682072639465332
+is greater than 0.2
+14258
+Retransmitting segment 14258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20681071281433105
+is greater than 0.2
+15258
+Retransmitting segment 15258 
+checking for timeouts
+checking the time it was sent
+time difference 0.2068018913269043
+is greater than 0.2
+16258
+Retransmitting segment 16258 
+checking for timeouts
+checking the time it was sent
+time difference 0.20679402351379395
+is greater than 0.2
+12258
+Retransmitting segment 12258 
+checking for timeouts
+checking the time it was sent
+time difference 6.914138793945312e-05
+is greater than 0.2
+{12258: (1763186584.648895, <segment.segment.Segment object at 0x102ddfd10>), 13258: (1763186584.648927, <segment.segment.Segment object at 0x102e201d0>), 14258: (1763186584.648937, <segment.segment.Segment object at 0x102ddfe90>), 15258: (1763186584.648948, <segment.segment.Segment object at 0x102ddf8f0>), 16258: (1763186584.648958, <segment.segment.Segment object at 0x102ddf530>)}
+back from PLC
+'NoneType' object has no attribute 'isACK'

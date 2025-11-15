@@ -4,6 +4,7 @@ import os
 import sys
 import threading
 import random
+from collections import defaultdict
 
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -11,6 +12,7 @@ from utils.config import SenderState, IP_ADDRESS, DATA_SIZE, EMPTY
 from segment.segment import Segment, createDATA, createFIN, createSYN
 from PLC.PLC import PLC
 from window import SlidingWindow
+from summary import SenderSummary
 
 senderPort = int(sys.argv[1])
 receiverPort = int(sys.argv[2])
@@ -38,13 +40,19 @@ class Sender():
 
         self.sock.bind(self.senderAddress)
 
-        self.PLC = PLC(self.sock, self.receiverAddress, time.time(), flp, fcp, rlp, rcp, rto / 1000)
+        self.dupACKs = defaultdict(int)
+        self.summary = SenderSummary("sender_log.txt")
+
+        self.PLC = PLC(self.sock, self.receiverAddress, time.time(), flp, 
+                       fcp, rlp, rcp, rto / 1000, self.summary)
         self.slidingWindow = SlidingWindow(maxWin, self.ISN, rto / 1000)
 
         self.isConnectionEstablished = False
         self.sending = True
         self.timeoutThread = None
         self.ackThread = None
+
+
 
     def startThreads(self):
 
@@ -62,17 +70,22 @@ class Sender():
 
         SYNSegment = createSYN(self.ISN)
         print(f"sending SYN {SYNSegment.seqNo}")
+
         self.PLC.sendTo(SYNSegment)
+        self.summary.logSentSegment(SYNSegment)
+
         self.state = SenderState.SYN_SENT
 
         timeSent = time.time()
-        
         while self.isConnectionEstablished == False:
             
             # Retransmission
             if time.time() - timeSent >= self.rto:
                   print(f"retransmitting SYN {SYNSegment.seqNo}")
+                  
                   self.PLC.sendTo(SYNSegment)
+                  self.summary.logTimeoutRetransmission(SYNSegment)
+
                   timeSent = time.time()
 
 
@@ -81,8 +94,9 @@ class Sender():
         if self.allDataAcknowledged() == True:
 
             FINSegment = createFIN(self.slidingWindow.currentSeqNo)
-            print(f"sending FIN {FINSegment.seqNo}")
+
             self.PLC.sendTo(FINSegment)
+            self.summary.logSentSegment(FINSegment)
             self.state = SenderState.FIN_WAIT
 
             timeSent = time.time()
@@ -91,8 +105,10 @@ class Sender():
 
                 # Retransmission
                 if time.time() - timeSent >= self.rto:
-                    print(f"retransmitting FIN {FINSegment.seqNo}")
+                    
                     self.PLC.sendTo(FINSegment)
+                    self.summary.logTimeoutRetransmission(FINSegment)
+
                     timeSent = time.time()
 
     def allDataAcknowledged(self):
@@ -125,8 +141,9 @@ class Sender():
                             # Assign Sequence Number within sliding window
                             DATASegment = createDATA(0 ,data)
                             seqNo = self.slidingWindow.addToWindow(DATASegment)
-                            print(f"sending {DATASegment.seqNo}")
+
                             self.PLC.sendTo(DATASegment)
+                            self.summary.logSentSegment(DATASegment)
 
                         except Exception:
                             pass
@@ -150,54 +167,78 @@ class Sender():
     
     def handleACKs(self):
         
-        print("ack thread started")
         while self.sending:
 
             try:
                 ACKSegment:Segment = self.PLC.recvFrom()
+                print(self.slidingWindow.inFlightSegments)
                 print("back from PLC")
-                if ACKSegment.isACK() and ACKSegment.corrupted == False:
+                if (ACKSegment.isACK() and 
+                    ACKSegment.corrupted == False):
                     print(f"received ACK {ACKSegment.seqNo} ")
                     # SYN ACK received
-                    if self.state == SenderState.SYN_SENT and not self.isConnectionEstablished:
+                    if (self.state == SenderState.SYN_SENT and 
+                        self.isConnectionEstablished == False):
                         print("got SYN_ACK specifically")
                         self.slidingWindow.currentSeqNo = ACKSegment.seqNo
                         self.state = SenderState.ESTABLISHED
                         self.isConnectionEstablished = True
-                    # DATA ACK received during ESTBALISHMENT or CLOSING
-                    elif self.state == SenderState.ESTABLISHED or self.state == SenderState.CLOSING:
+                    # DATA ACK received during ESTBALISHMENT or CLOSING 
+                    elif (self.state == SenderState.ESTABLISHED or 
+                          self.state == SenderState.CLOSING):
                         print("got DATA_ACK specifically")
                         self.slidingWindow.ackSegment(ACKSegment)
+                        self.fastRestransmit(ACKSegment)
+                        print(f"unacked segments {self.slidingWindow.inFlightSegments}")
                     # FIN ACK received
                     elif self.state == SenderState.FIN_WAIT:
                         print("got FIN_ACK specifically")
                         self.slidingWindow.currentSeqNo = ACKSegment.seqNo
                         self.state = SenderState.CLOSED
                 else:
+                    if ACKSegment.corrupted == True:
+                       self.summary.logCorruptedACK()
                     print("Non ACK packet received or corrupted")
-            except Exception:
-                # print("Timed Out Packet")
+            except Exception as e:
+                print(e)
                 pass
+
+    def fastRestransmit(self, ACKSegment:Segment):
+
+        self.dupACKs[ACKSegment.seqNo] += 1
+
+        if self.dupACKs[ACKSegment.seqNo] > 1:
+            self.summary.logDuplicateACK()
+
+        if self.dupACKs[ACKSegment.seqNo] >= 4:
+
+            # Reset dupACK count
+            self.dupACKs[ACKSegment.seqNo] = 0
+
+            _, segment = self.slidingWindow.getOldestUnACKedSegment()
+            self.slidingWindow.inFlightSegments[segment.seqNo] = (time.time(), segment)
+
+            self.PLC.sendTo(segment)
+            self.summary.logFastRetransmission(segment)
 
 
     def handleTimeOuts(self):
         
-        print("timeout thread started")
         while self.sending:
             try:    
-                timedOutSegments = self.slidingWindow.getTimedOutPackets()
-                # print(f"these are times out segments {timedOutSegments}")
-                for segment in timedOutSegments:
-                    print(f"Retransmitting segment {segment.seqNo} ")
-                    self.PLC.sendTo(segment)
+                if self.slidingWindow.checkTimedOut() == True:
+
+                    _, timedOutSegment = self.slidingWindow.getOldestUnACKedSegment()
+                    
+                    # Reset timer and retransmit
+                    self.PLC.sendTo(timedOutSegment)
+                    self.summary.logTimeoutRetransmission(timedOutSegment)
                 
                 # To allow Sliding Window Time to Update 
                 time.sleep(0.1)
 
             except Exception:
                 pass
-        
-        print("timeout thread ended")
 
 
 def main():
@@ -205,6 +246,8 @@ def main():
     random.seed()
     sender = Sender(SenderState.CLOSED, senderPort, receiverPort, txtFileToSend)
     sender.send()
+    print("hello")
+    sender.summary.writeEntireSummary("sender_log.txt")
 
 if __name__ == "__main__":
     main()
