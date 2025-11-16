@@ -1,44 +1,44 @@
-snd       ok        0.32      SYN       30480     0         
-rcv       crp       13.46     ACK       30481     0         
-snd       drp       200.49    SYN       30480     0         
-snd       ok        400.98    SYN       30480     0         
-rcv       crp       414.09    ACK       30481     0         
-snd       crp       601.49    SYN       30480     0         
-snd       crp       801.97    SYN       30480     0         
-snd       ok        1002.35   SYN       30480     0         
-rcv       ok        1014.95   ACK       30481     0         
-snd       ok        1065.70   DATA      30481     1000      
-snd       crp       1066.17   DATA      31481     1000      
-snd       ok        1066.32   DATA      32481     1000      
-rcv       ok        1066.35   ACK       31481     0         
-snd       ok        1066.59   DATA      33481     1000      
-snd       ok        1066.77   DATA      34481     1000      
-rcv       ok        1066.78   ACK       31481     0         
-snd       ok        1066.96   DATA      35481     110       
-rcv       ok        1067.02   ACK       31481     0         
-rcv       drp       1141.20   ACK       31481     0         
-rcv       crp       1215.27   ACK       31481     0         
-snd       ok        1307.69   DATA      32481     1000      
-rcv       ok        1363.84   ACK       31481     0         
-snd       drp       1432.19   DATA      32481     1000      
-snd       drp       1488.62   DATA      34481     1000      
-snd       ok        1652.69   DATA      35481     110       
-rcv       drp       1707.45   ACK       31481     0         
-snd       ok        1830.60   DATA      31481     1000      
-rcv       ok        1879.51   ACK       35591     0         
-snd       drp       1929.75   FIN       35591     0         
-snd       ok        2130.04   FIN       35591     0         
-rcv       ok        2143.38   ACK       35592     0         
+snd       ok        0.32      SYN       43182     0         
+rcv       ok        13.30     ACK       43183     0         
+snd       ok        57.05     DATA      43183     1000      
+snd       ok        57.25     DATA      44183     1000      
+snd       crp       57.69     DATA      45183     1000      
+rcv       ok        57.71     ACK       44183     0         
+snd       ok        57.90     DATA      46183     1000      
+rcv       crp       58.01     ACK       45183     0         
+snd       ok        58.14     DATA      47183     1000      
+snd       ok        58.28     DATA      48183     110       
+rcv       ok        69.63     ACK       45183     0         
+rcv       ok        143.58    ACK       45183     0         
+rcv       ok        206.47    ACK       45183     0         
+snd       ok        336.45    DATA      46183     1000      
+rcv       crp       386.79    ACK       45183     0         
+snd       ok        504.31    DATA      47183     1000      
+rcv       ok        547.99    ACK       45183     0         
+snd       ok        608.64    DATA      47183     1000      
+snd       ok        669.41    DATA      45183     1000      
+rcv       drp       687.65    ACK       45183     0         
+rcv       drp       748.87    ACK       48293     0         
+snd       ok        841.71    DATA      46183     1000      
+rcv       crp       885.71    ACK       48293     0         
+snd       ok        1002.15   DATA      47183     1000      
+rcv       crp       1050.52   ACK       48293     0         
+snd       crp       1166.96   DATA      48183     110       
+snd       crp       1328.99   DATA      45183     1000      
+snd       ok        1495.83   DATA      46183     1000      
+rcv       ok        1563.59   ACK       48293     0         
+snd       ok        1606.09   FIN       48293     0         
+rcv       ok        1619.01   ACK       48294     0         
 
 Original data sent:                     5110
-Total data sent:                        9220
+Total data sent:                        13220
 Original segments sent:                 8
-Total segments sent:                    19
-Timeout retransmissions:                10
+Total segments sent:                    17
+Timeout retransmissions:                8
 Fast retransmissions:                   1
 Duplicate acks received:                3
-Corrupted acks discarded:               3
-PLC forward segments dropped:           4
+Corrupted acks discarded:               4
+PLC forward segments dropped:           0
 PLC forward segments corrupted:         3
 PLC reverse segments dropped:           2
-PLC reverse segments corrupted:         3
+PLC reverse segments corrupted:         4

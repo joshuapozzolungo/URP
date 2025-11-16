@@ -1,27 +1,40 @@
-rcv       ok        0.01      SYN       30480     0         
-snd       ok        0.31      ACK       30481     0         
-rcv       ok        400.75    SYN       30480     0         
-snd       ok        400.94    ACK       30481     0         
-rcv       crp       601.35    SYN       30480     0         
-rcv       crp       801.73    SYN       30480     0         
-rcv       ok        1002.10   SYN       30480     0         
-snd       ok        1002.28   ACK       30481     0         
-rcv       ok        1065.55   DATA      30481     1000      
-snd       ok        1065.68   ACK       31481     0         
-rcv       crp       1065.89   DATA      31481     1000      
-rcv       ok        1066.10   DATA      32481     1000      
-snd       ok        1066.17   ACK       31481     0         
-rcv       ok        1066.37   DATA      33481     1000      
-snd       ok        1066.43   ACK       31481     0         
-rcv       ok        1066.62   DATA      34481     1000      
-snd       ok        1066.67   ACK       31481     0         
-rcv       ok        1066.73   DATA      35481     110       
-snd       ok        1066.82   ACK       31481     0         
-rcv       ok        1345.24   DATA      32481     1000      
-snd       ok        1345.42   ACK       31481     0         
-rcv       ok        1688.66   DATA      35481     110       
-snd       ok        1688.88   ACK       31481     0         
-rcv       ok        1861.15   DATA      31481     1000      
-snd       ok        1861.28   ACK       35591     0         
-rcv       ok        2129.71   FIN       35591     0         
-snd       ok        2130.20   ACK       35592     0         
+rcv       ok        0.00      SYN       43182     0         
+snd       ok        0.21      ACK       43183     0         
+rcv       ok        56.95     DATA      43183     1000      
+snd       ok        57.08     ACK       44183     0         
+rcv       ok        57.33     DATA      44183     1000      
+snd       ok        57.41     ACK       45183     0         
+rcv       crp       57.60     DATA      45183     1000      
+rcv       ok        57.80     DATA      46183     1000      
+snd       ok        57.87     ACK       45183     0         
+rcv       ok        58.06     DATA      47183     1000      
+snd       ok        58.13     ACK       45183     0         
+rcv       ok        58.18     DATA      48183     110       
+snd       ok        58.24     ACK       45183     0         
+rcv       ok        367.69    DATA      46183     1000      
+snd       ok        367.88    ACK       45183     0         
+rcv       ok        541.83    DATA      47183     1000      
+snd       ok        541.97    ACK       45183     0         
+rcv       ok        650.81    DATA      47183     1000      
+snd       ok        651.06    ACK       45183     0         
+rcv       ok        693.88    DATA      45183     1000      
+snd       ok        693.99    ACK       48293     0         
+rcv       ok        872.88    DATA      46183     1000      
+snd       ok        873.07    ACK       48293     0         
+rcv       ok        1037.72   DATA      47183     1000      
+snd       ok        1037.91   ACK       48293     0         
+rcv       crp       1198.10   DATA      48183     110       
+rcv       crp       1359.03   DATA      45183     1000      
+rcv       ok        1519.40   DATA      46183     1000      
+snd       ok        1519.57   ACK       48293     0         
+rcv       ok        1605.77   FIN       48293     0         
+snd       ok        1605.93   ACK       48294     0         
+
+Original data received:                 5110
+Total data received:                    11110
+Original segments received:             8
+Total segments received:                17
+Corrupted segments discarded:           3
+Dupicate segments received:             6
+Total acks sent:                        17
+Duplicate acks sent:                    9

@@ -13,6 +13,7 @@ from utils.config import ReceiverState, SegmentDirection, SegmentStatus, \
 from segment.segment import Segment, createACK
 from logger.logger import Logger
 from receiverwindow import ReceiverWindow
+from summary import ReceiverSummary
 
 receiverPort = int(sys.argv[1])
 senderPort = int(sys.argv[2])
@@ -38,10 +39,13 @@ class Receiver():
         self.logger.clearLogFile()
         self.writer = FileWriter(txtFileReceived)
         self.timeSinceFirstSYN = None
+        self.lastACK = None
 
         self.receiverWindow = ReceiverWindow(maxWin, txtFileReceived)
         # Keep track of duplicate segments and ACKs (contains sequence nums)
-        self.summaryStatistics = defaultdict(int)
+        self.segmentsRecieved = set()
+        self.ACKsSent = set()
+        self.summary = ReceiverSummary("receiver_log.txt")
     
     def establishConnection(self):
 
@@ -53,7 +57,6 @@ class Receiver():
             segment = Segment.deserialise(data)
                 
             if segment.isSYN():
-                print(f"Received SYN {segment.seqNo}")
 
                 self.timeSinceFirstSYN = time.time()
 
@@ -64,10 +67,9 @@ class Receiver():
                                         time.time() - self.timeSinceFirstSYN, 
                                         SegmentDirection.RECEIVER, 
                                         SegmentStatus.CORRUPT)
-                    self.summaryStatistics['Corrupted segments discarded'] += 1
+                    self.summary.logCorruptedSegment()
                     return
-
-                self.summaryStatistics['Total segments received'] += 1
+                
                 self.callToLogger(segment.seqNo, 
                                     segment.segmentTypeToString(), 
                                     segment.payloadLength, 
@@ -76,11 +78,9 @@ class Receiver():
                                     SegmentStatus.OK)
                 
                 ACKSegment = createACK(segment.seqNo + 1)
+                self.recordSummary(segment, ACKSegment)
                 self.receiverWindow.nextExpectedByte = ACKSegment.seqNo
 
-
-                self.summaryStatistics['Total acks sent'] += 1
-                print(f"Sending ACK {ACKSegment.seqNo}")
                 self.sock.sendto(ACKSegment.serialise(), self.senderAddress)
                 self.callToLogger(ACKSegment.seqNo, 
                                     ACKSegment.segmentTypeToString(), 
@@ -96,7 +96,6 @@ class Receiver():
 
 
     def tearDownConnection(self):
-        print("In TIME_WAIT State")
         startTime = time.time()
 
         while time.time() - startTime < MSL:
@@ -116,11 +115,11 @@ class Receiver():
                                         time.time() - self.timeSinceFirstSYN, 
                                         SegmentDirection.RECEIVER, 
                                         SegmentStatus.CORRUPT)
-                    self.summaryStatistics['Corrupted segments discarded'] += 1
+                    self.summary.logCorruptedSegment()
                     continue
 
                 if segment.isFIN():
-
+                    
                     # Log the received FIN
                     self.callToLogger(segment.seqNo, 
                                         segment.segmentTypeToString(), 
@@ -131,9 +130,7 @@ class Receiver():
 
                     # Create and send ACK, log the sent segment
                     ACKSegment = createACK(segment.seqNo + 1)
-
-                    self.summaryStatistics['Total acks sent'] += 1
-                    print(f"Sent ACK {ACKSegment.seqNo}")
+                    self.recordSummary(segment, ACKSegment)
                     self.sock.sendto(ACKSegment.serialise(), 
                                         self.senderAddress)
                     self.callToLogger(ACKSegment.seqNo, 
@@ -146,7 +143,7 @@ class Receiver():
         self.state = ReceiverState.CLOSED
 
     def receiveData(self):
-        print("In ESTABLISHED State")
+
         incomingSegment, _, _ = select.select([self.sock], [], [], 0.1)
 
         if incomingSegment:
@@ -165,10 +162,8 @@ class Receiver():
                                     time.time() - self.timeSinceFirstSYN, 
                                     SegmentDirection.RECEIVER, 
                                     SegmentStatus.CORRUPT)
-                self.summaryStatistics['Corrupted segments discarded'] += 1
-                return
-            
-            print(f"Received Segment {segment.seqNo}")
+                self.summary.logCorruptedSegment()
+                return            
 
             if segment.corrupted == True: 
                 self.callToLogger(segment.seqNo, 
@@ -177,7 +172,7 @@ class Receiver():
                                     time.time() - self.timeSinceFirstSYN, 
                                     SegmentDirection.RECEIVER, 
                                     SegmentStatus.CORRUPT)
-                self.summaryStatistics['Corrupted segments discarded'] += 1
+                self.summary.logCorruptedSegment()
                 return            
             
             if segment.isSYN():
@@ -192,6 +187,7 @@ class Receiver():
             else:
                 raise ValueError("Unknown Segment Type")
             
+            self.recordSummary(segment, ACKSegment)
             self.callToLogger(segment.seqNo, 
                                 segment.segmentTypeToString(), 
                                 segment.payloadLength, 
@@ -200,7 +196,6 @@ class Receiver():
                                 SegmentStatus.OK)
 
             # Sending ACK
-            print(f"Sent ACK {ACKSegment.seqNo}")
             self.sock.sendto(ACKSegment.serialise(), self.senderAddress)
             self.callToLogger(ACKSegment.seqNo, 
                                 ACKSegment.segmentTypeToString(), 
@@ -208,7 +203,6 @@ class Receiver():
                                 time.time() - self.timeSinceFirstSYN, 
                                 SegmentDirection.SENDER, 
                                 SegmentStatus.OK)
-
 
     def listen(self):
 
@@ -228,7 +222,6 @@ class Receiver():
 
             elif self.state == ReceiverState.CLOSED:
 
-                print("In CLOSED State")
                 self.listening = False
                 self.sock.close()
 
@@ -240,11 +233,38 @@ class Receiver():
                              timeSent, direction, status)
 
 
+    def recordSummary(self, segmentReceived:Segment, ACKSegment:Segment):
+        # For summary statistics
+        if segmentReceived.seqNo in self.segmentsRecieved:
+            self.summary.logDuplicateSegment(segmentReceived)
+        else:
+            self.summary.logSegment(segmentReceived)
+            self.segmentsRecieved.add(segmentReceived.seqNo)
+
+
+        if not segmentReceived.isFIN() and not segmentReceived.isSYN():
+            isDuplicateACK = (
+                ACKSegment.seqNo == self.lastACK and
+                segmentReceived.seqNo != self.receiverWindow.nextExpectedByte
+            )
+        else:
+            isDuplicateACK = False
+
+        if isDuplicateACK:
+            self.summary.logDuplicateACK()
+        else:
+            self.summary.logACK()
+        
+        self.lastACK = ACKSegment.seqNo
+        
+
+
 def main():
 
     receiver = Receiver(ReceiverState.LISTEN, receiverPort, 
                         senderPort, txtFileReceived, maxWin)
     receiver.listen()
+    receiver.summary.writeEntireSummary()
 
 if __name__ == "__main__":
     main()
